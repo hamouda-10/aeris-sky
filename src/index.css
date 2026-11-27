@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ruqaa: 'Aref Ruqaa', serif;
+    --font-arabic-ui: 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0d1420;
+    font-family: var(--font-arabic-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-ruqaa {
+  font-family: var(--font-ruqaa);
+}
+
+.font-arabic-ui {
+  font-family: var(--font-arabic-ui);
+}
+
+.tabular-nums-clean {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Editorial nav underline: grows from start (right in RTL) in 0.5s, leaves to opposite side */
+.nav-editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 5px;
+  white-space: nowrap;
+}
+
+.nav-editorial-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-editorial-link:hover::after,
+.nav-editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: right center;
+}
+
+/* Mouse scroll hint drop animation (1.6s loop) */
+@keyframes scrollDotDrop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(11px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(11px);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scrollDotDrop 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-dot {
+    animation: none;
+  }
+}
+
+/* HUD staggered reveal after loader */
+.hud-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition-property: opacity, transform;
+  transition-duration: 0.95s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-reveal.hud-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Chapter headline masked line slide */
+.headline-line-inner {
+  display: block;
+  will-change: transform, opacity;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.45s ease;
+}
+
+.headline-line-enter {
+  transform: translateY(115%);
+  opacity: 0;
+  transition: none;
+}
+
+.headline-line-active {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.headline-line-exit {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+/* Custom sleek dark scrollbar inside modals */
+.luxury-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.luxury-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.luxury-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+}
+
+.luxury-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}

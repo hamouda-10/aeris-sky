@@ -1,0 +1,8 @@
+{
+  "name": "أيريس برج خليفة — AERIS Sky Homes",
+  "description": "تجربة غوص بصرية لا متناهية لبيع أفخم الشقق السماوية والبنتهاوس في برج خليفة بالدولار الأمريكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
